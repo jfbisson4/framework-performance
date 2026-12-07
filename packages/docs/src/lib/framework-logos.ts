@@ -25,6 +25,11 @@ export const frameworkBrands: Record<string, FrameworkBrand> = {
     color: { dark: '#A463F2' },
     variant: 'solid',
   },
+  backtick: {
+    logo: { dark: '/framework-logos/backtick.svg' },
+    color: { dark: '#E8E8E8', light: '#181818' },
+    variant: 'solid',
+  },
   next: {
     logo: {
       dark: '/framework-logos/nextdotjs-light.svg',

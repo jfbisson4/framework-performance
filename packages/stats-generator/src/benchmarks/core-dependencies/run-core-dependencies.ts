@@ -16,6 +16,8 @@ function countCompiledDependencies(
   switch (frameworkName) {
     case 'baseline-html':
       return 0
+    case 'backtick':
+      return 0
     case 'astro':
       return countAstroCompiledDependencies(frameworkDir)
     case 'next':

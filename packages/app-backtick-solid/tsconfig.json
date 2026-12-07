@@ -1,0 +1,15 @@
+{
+  "compilerOptions": {
+    "verbatimModuleSyntax": true,
+    "module": "nodenext",
+    "target": "esnext",
+    "strict": true,
+    "noEmit": true,
+    "skipLibCheck": true,
+    "lib": ["esnext", "dom"],
+    "types": ["node"],
+    "jsx": "react-jsx",
+    "jsxImportSource": "@backtickjs/jsx-solid"
+  },
+  "include": ["client", "server", "vite.config.ts"]
+}

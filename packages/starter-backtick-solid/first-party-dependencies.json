@@ -1,0 +1,13 @@
+{
+  "dependencies": {
+    "@backtickjs/bundler": "0.12.2",
+    "@backtickjs/core": "0.12.2",
+    "@backtickjs/jsx-solid": "0.12.2",
+    "@backtickjs/node-plugin": "0.12.2"
+  },
+  "devDependencies": {
+    "@backtickjs/prettier-plugin": "0.12.2",
+    "@backtickjs/tsc": "0.12.2",
+    "@backtickjs/tspatch-plugin": "0.12.2"
+  }
+}
