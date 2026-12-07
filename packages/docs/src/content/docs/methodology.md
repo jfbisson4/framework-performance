@@ -60,6 +60,7 @@ runtime configuration details are described in Framework Specific Notes.
 | Framework      | UI library                           | Bundler / build tool         | Adapter / server    |
 | -------------- | ------------------------------------ | ---------------------------- | ------------------- |
 | Astro          | Astro; React for client-only content | Vite (via Astro)             | Node adapter        |
+| Backtick.js    | Solid                                | Vite                         | Node.js (Hono)      |
 | Next.js        | React                                | Turbopack (via `next build`) | Next.js server      |
 | Nuxt           | Vue                                  | Vite (via Nuxt)              | Nitro               |
 | Pracht         | Preact                               | Vite                         | Node adapter        |
@@ -87,6 +88,7 @@ of a typical new project.
 Current pinned dependencies are listed in each project's `package.json`:
 
 - [Astro](https://github.com/e18e/framework-performance/blob/main/packages/starter-astro/package.json)
+- [Backtick.js (Solid)](https://github.com/e18e/framework-performance/blob/main/packages/starter-backtick-solid/package.json)
 - [Next.js](https://github.com/e18e/framework-performance/blob/main/packages/starter-next-js/package.json)
 - [Nuxt](https://github.com/e18e/framework-performance/blob/main/packages/starter-nuxt/package.json)
 - [Pracht](https://github.com/e18e/framework-performance/blob/main/packages/starter-pracht/package.json)
@@ -109,6 +111,15 @@ Installed using the CLI
 - Step 5: Initialize a new git repository?: `No`
 
 The Astro starter builds static output without an adapter or React integration.
+
+#### Backtick.js (Solid)
+
+Installed using the CLI
+
+- Step 1: `pnpm create backtick-app@latest . --template solid`
+
+The generated `.prettierrc` is removed because `@backtickjs/prettier-plugin`
+isn't installed at the repository root.
 
 #### Next.js
 
@@ -346,6 +357,7 @@ throughput, and load behavior for comparable production apps.
 Current pinned dependencies are listed in each project's `package.json`:
 
 - [Astro](https://github.com/e18e/framework-performance/blob/main/packages/app-astro/package.json)
+- [Backtick.js (Solid)](https://github.com/e18e/framework-performance/blob/main/packages/app-backtick-solid/package.json)
 - [Next.js](https://github.com/e18e/framework-performance/blob/main/packages/app-next-js/package.json)
 - [Nuxt](https://github.com/e18e/framework-performance/blob/main/packages/app-nuxt/package.json)
 - [Pracht](https://github.com/e18e/framework-performance/blob/main/packages/app-pracht/package.json)
@@ -359,6 +371,8 @@ Current pinned dependencies are listed in each project's `package.json`:
 ### Framework Specific Notes
 
 - Astro's runtime app uses standalone mode to serve on-demand routes.
+- Backtick.js is server-driven but client-rendered. For each request, the
+  server generates a JavaScript bundle, which Solid renders in the browser.
 - SolidStart and TanStack Start explicitly select Nitro's `node-server` preset.
 - TanStack Start's runtime app replaces the global `Response` constructor with
   srvx's `FastResponse` to improve Node.js throughput. Its Dev Time starter keeps
@@ -474,11 +488,11 @@ the Chrome trace that Lighthouse records for the interaction step.
 - Tables and breakdown charts show the run with the median work to commit, so
   its parts add up to the total. Results also record the mean, median, minimum,
   and maximum of each part.
-- For full-document navigations (Astro), the document usually unloads before
-  it presents a frame. The Event Timing duration then ends with processing and
-  rendering work is zero. Astro's score stops at unload and does not include
-  loading or rendering the detail page, so it is not directly comparable with
-  the client-routed frameworks.
+- For full-document navigations (Astro, Backtick.js), the document usually
+  unloads before it presents a frame. The Event Timing duration then ends with
+  processing and rendering work is zero. Their scores stop at unload and do not
+  include loading or rendering the detail page, so they are not directly
+  comparable with the client-routed frameworks.
 - Results recorded before work to commit was measured only have the Lighthouse
   breakdown, so its version history starts later.
 

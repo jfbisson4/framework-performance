@@ -1,0 +1,71 @@
+---
+title: Backtick.js
+description: Track Backtick.js dependencies, install size, build times, and runtime performance across releases.
+---
+
+import { Content as DevTimeSetup } from '../../../benchmarks/shared/DevTimeSetup.mdx'
+import { Content as RunTimeSetup } from '../../../benchmarks/shared/RunTimeSetup.mdx'
+import DependencyCountsDetails from '../../../benchmarks/dependency-counts/Details.astro'
+import NodeModulesSizeDetails from '../../../benchmarks/node-modules-size/Details.astro'
+import BuildInstallDetails from '../../../benchmarks/build-and-install-times/Details.astro'
+import DevServerStartupDetails from '../../../benchmarks/dev-server-startup/Details.astro'
+import CoreJsDetails from '../../../benchmarks/core-js-polyfills/Details.astro'
+import BrowserBaselineDetails from '../../../benchmarks/browser-baseline/Details.astro'
+import LighthouseClientSideRenderedDetails from '../../../benchmarks/lighthouse-client-side-rendered-tests/Details.astro'
+import LighthouseServerSideRenderedDetails from '../../../benchmarks/lighthouse-server-side-rendered-tests/Details.astro'
+import InitialLoadDetails from '../../../benchmarks/initial-load/Details.astro'
+
+import {
+  getRuntimeVersionStats,
+  getStarterVersionStats,
+} from '../../../lib/prepare-chart'
+
+export const backtickStarterVersions = getStarterVersionStats(
+  'starter-backtick-solid',
+)
+export const backtickRuntimeVersions =
+  getRuntimeVersionStats('app-backtick-solid')
+
+## Dev Time
+
+<DevTimeSetup />
+
+### Dependency Counts
+
+<DependencyCountsDetails versions={backtickStarterVersions} />
+
+### Node Modules Size
+
+<NodeModulesSizeDetails versions={backtickStarterVersions} />
+
+### Build and Install Times
+
+<BuildInstallDetails versions={backtickStarterVersions} />
+
+### Dev Server Startup
+
+<DevServerStartupDetails versions={backtickStarterVersions} />
+
+### Core-JS Polyfills
+
+<CoreJsDetails versions={backtickStarterVersions} />
+
+### Browser Baseline
+
+<BrowserBaselineDetails versions={backtickStarterVersions} />
+
+## Run Time
+
+<RunTimeSetup />
+
+### Client Side Rendered Tests (Lighthouse)
+
+<LighthouseClientSideRenderedDetails versions={backtickRuntimeVersions} />
+
+### Server Side Rendered Tests (Lighthouse)
+
+<LighthouseServerSideRenderedDetails versions={backtickRuntimeVersions} />
+
+### Initial Load
+
+<InitialLoadDetails versions={backtickRuntimeVersions} />
