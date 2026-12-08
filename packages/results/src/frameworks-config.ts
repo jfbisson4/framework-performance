@@ -72,6 +72,8 @@ export const frameworksConfig = [
     displayName: 'Backtick.js',
     frameworkPackage: '@backtickjs/core',
     measurements: [
+      'ssrThroughput',
+      'ssrLoad',
       'installDuration',
       'buildDuration',
       'coreJS',

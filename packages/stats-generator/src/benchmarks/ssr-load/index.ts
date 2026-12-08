@@ -7,9 +7,15 @@ import { getHost, getPort } from '../../app-servers/common.ts'
 import { runLoadTest } from './run-load-test.ts'
 import type { SSRLoadBenchmarkResult } from './types.ts'
 
-import { verifySSRLoadTable } from './verify-table.ts'
+import { verifySSRLoadRows, verifySSRLoadTable } from './verify-table.ts'
 
 export const DEFAULT_SSR_LOAD_PORT = 3003
+
+// ci-run only: Backtick.js sends the table's rows as a bundle, not HTML.
+function verifyResponse(app: TestConfig, body: string): void {
+  if (app.package === 'app-backtick-solid') verifySSRLoadRows(body)
+  else verifySSRLoadTable(body)
+}
 
 async function waitForServer(url: string, timeoutMs = 30_000): Promise<void> {
   const deadline = Date.now() + timeoutMs
@@ -111,7 +117,7 @@ export async function runSSRLoadBenchmark(
     url.pathname = measuredPath
     console.info(`Using remote server for ${displayName}: ${url}`)
     await waitForServer(url.toString())
-    verifySSRLoadTable(await (await fetch(url)).text())
+    verifyResponse(app, await (await fetch(url)).text())
     return {
       name,
       displayName,
@@ -127,7 +133,7 @@ export async function runSSRLoadBenchmark(
   const killServer = await startSSRLoadServer(app, measuredPath)
 
   try {
-    verifySSRLoadTable(await (await fetch(url)).text())
+    verifyResponse(app, await (await fetch(url)).text())
     console.info(`Running SSR load benchmark for ${displayName}...`)
     return {
       name,

@@ -10,6 +10,7 @@ import { buildHandler as buildSolidHandler } from './handlers/solid.ts'
 import { buildHandler as buildSveltekitHandler } from './handlers/sveltekit.ts'
 import { buildHandler as buildTanstackStartHandler } from './handlers/tanstack-start.ts'
 import { buildHandler as buildVoidHandler } from './handlers/void.ts'
+import { buildHandler as buildBacktickHandler } from './handlers/backtick.ts'
 import type { FrameworkConfig, TestConfig } from '../../types.ts'
 import type {
   ServerRenderHandler,
@@ -28,6 +29,7 @@ const handlers = new Map<string, () => Promise<ServerRenderHandler>>([
   ['app-sveltekit', buildSveltekitHandler],
   ['app-tanstack-start-react', buildTanstackStartHandler],
   ['app-void', buildVoidHandler],
+  ['app-backtick-solid', buildBacktickHandler],
 ])
 
 export async function runSSRRequestThroughputBenchmark(

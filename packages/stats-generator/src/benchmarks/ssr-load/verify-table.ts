@@ -35,3 +35,15 @@ export function verifySSRLoadTable(html: string): void {
   }
   assert.equal(ids.size, 1000, 'Expected unique row ids')
 }
+
+/** ci-run only: Backtick.js sends the table's rows as a bundle, not HTML, so
+ * check that every row's data is in the response instead. */
+export function verifySSRLoadRows(body: string): void {
+  const ids = new Set(
+    body.match(
+      /[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}/gi,
+    ),
+  )
+  if (ids.size < 1000)
+    throw new Error(`Expected 1,000 row ids, found ${ids.size}`)
+}

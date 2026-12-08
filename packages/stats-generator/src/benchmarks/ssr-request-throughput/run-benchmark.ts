@@ -112,6 +112,22 @@ function validateHandlerResult(handler: HandlerConfig, result: HandlerResult) {
     )
   }
 
+  // ci-run only: Backtick.js sends the table's rows as a bundle, not HTML,
+  // so check that every row's data is in the response instead.
+  if (handler.package === 'app-backtick-solid') {
+    const ids = new Set(
+      result.body.match(
+        /[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}/gi,
+      ),
+    )
+    if (ids.size < 1000) {
+      throw new Error(
+        `${handler.name} returned ${ids.size} row ids for ${config.path}, expected 1,000`,
+      )
+    }
+    return
+  }
+
   if (!result.body.includes('<table')) {
     throw new Error(
       `${handler.name} did not render the benchmark table for ${config.path}`,

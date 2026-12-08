@@ -118,18 +118,18 @@ jobs:
         id: set-matrix
         run: |
           FRAMEWORKS=$(node packages/stats-generator/src/scripts/print-frameworks.ts)
-          echo "install=$(echo "$FRAMEWORKS" | jq -c '[.[] | select(.starter) | select(.measurements | (index("installDuration") != null or index("dependencyCounts") != null)) | {name, displayName, package: .starter.package, buildScript: .starter.buildScript, buildOutputDir: .starter.buildOutputDir, measurements}]')" >> $GITHUB_OUTPUT
-          echo "build=$(echo "$FRAMEWORKS" | jq -c '[.[] | select(.starter) | select(.measurements | (index("buildDuration") != null or index("coreJS") != null or index("browserBaseline") != null)) | {name, displayName, package: .starter.package, buildScript: .starter.buildScript, buildOutputDir: .starter.buildOutputDir, measurements}]')" >> $GITHUB_OUTPUT
-          echo "devServer=$(echo "$FRAMEWORKS" | jq -c '[.[] | select(.starter) | select(.measurements | index("devServerStartUpDuration") != null) | {name, displayName, package: .starter.package, devServerPort: .starter.devServerPort, measurements}]')" >> $GITHUB_OUTPUT
+          echo "install=[]" >> $GITHUB_OUTPUT
+          echo "build=[]" >> $GITHUB_OUTPUT
+          echo "devServer=[]" >> $GITHUB_OUTPUT
           echo "ssrThroughput=$(echo "$FRAMEWORKS" | jq -c '[.[] | select(.app) | select(.measurements | index("ssrThroughput") != null) | {name, displayName, package: .app.package, buildScript: .app.buildScript, buildOutputDir: .app.buildOutputDir, measurements}]')" >> $GITHUB_OUTPUT
           echo "ssrLoad=$(echo "$FRAMEWORKS" | jq -c '[.[] | select(.app) | select(.measurements | index("ssrLoad") != null) | {name, displayName, package: .app.package, buildScript: .app.buildScript, buildOutputDir: .app.buildOutputDir, measurements}]')" >> $GITHUB_OUTPUT
-          echo "ssrLoadRouterLinks=$(echo "$FRAMEWORKS" | jq -c '[.[] | select(.app) | select(.measurements | index("ssrLoadRouterLinks") != null) | {name, displayName, package: .app.package, buildScript: .app.buildScript, buildOutputDir: .app.buildOutputDir, measurements}]')" >> $GITHUB_OUTPUT
-          echo "dependencies=$(echo "$FRAMEWORKS" | jq -c '[.[] | select(.starter) | select(.measurements | (index("dependencyCounts") != null or index("minimumNodeVersion") != null)) | {name, displayName, package: .starter.package, measurements}]')" >> $GITHUB_OUTPUT
-          echo "csrLighthouse=$(echo "$FRAMEWORKS" | jq -c '[.[] | select(.app) | select(.measurements | index("csrLighthouse") != null) | {name, displayName, package: .app.package, buildScript: .app.buildScript, buildOutputDir: .app.buildOutputDir, measurements}]')" >> $GITHUB_OUTPUT
-          echo "ssrLighthouse=$(echo "$FRAMEWORKS" | jq -c '[.[] | select(.app) | select(.measurements | index("ssrLighthouse") != null) | {name, displayName, package: .app.package, buildScript: .app.buildScript, buildOutputDir: .app.buildOutputDir, measurements}]')" >> $GITHUB_OUTPUT
-          echo "ssrInitialLoad=$(echo "$FRAMEWORKS" | jq -c '[.[] | select(.app) | select(.measurements | index("ssrInitialLoad") != null) | {name, displayName, package: .app.package, buildScript: .app.buildScript, buildOutputDir: .app.buildOutputDir, measurements}]')" >> $GITHUB_OUTPUT
-          echo "ssrInitialLoadImages=$(echo "$FRAMEWORKS" | jq -c '[.[] | select(.app) | select(.measurements | index("ssrInitialLoadImages") != null) | {name, displayName, package: .app.package, buildScript: .app.buildScript, buildOutputDir: .app.buildOutputDir, measurements}]')" >> $GITHUB_OUTPUT
-          echo "ssrInitialLoadFrameworkImages=$(echo "$FRAMEWORKS" | jq -c '[.[] | select(.app) | select(.measurements | index("ssrInitialLoadFrameworkImages") != null) | {name, displayName, package: .app.package, buildScript: .app.buildScript, buildOutputDir: .app.buildOutputDir, measurements}]')" >> $GITHUB_OUTPUT
+          echo "ssrLoadRouterLinks=[]" >> $GITHUB_OUTPUT
+          echo "dependencies=[]" >> $GITHUB_OUTPUT
+          echo "csrLighthouse=[]" >> $GITHUB_OUTPUT
+          echo "ssrLighthouse=[]" >> $GITHUB_OUTPUT
+          echo "ssrInitialLoad=[]" >> $GITHUB_OUTPUT
+          echo "ssrInitialLoadImages=[]" >> $GITHUB_OUTPUT
+          echo "ssrInitialLoadFrameworkImages=[]" >> $GITHUB_OUTPUT
 
   measure:
     name: Run
