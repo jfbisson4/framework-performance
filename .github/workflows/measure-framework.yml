@@ -68,7 +68,7 @@ jobs:
   install:
     name: ${{ matrix.framework.displayName }} · Install
     if: inputs.install != '[]'
-    runs-on: depot-ubuntu-24.04
+    runs-on: ubuntu-latest
     strategy:
       fail-fast: false
       matrix:
@@ -103,7 +103,7 @@ jobs:
   build:
     name: ${{ matrix.framework.displayName }} · Build
     if: inputs.build != '[]'
-    runs-on: depot-ubuntu-24.04
+    runs-on: ubuntu-latest
     strategy:
       fail-fast: false
       matrix:
@@ -166,7 +166,7 @@ jobs:
   devServer:
     name: ${{ matrix.framework.displayName }} · Dev server
     if: inputs.devServer != '[]'
-    runs-on: depot-ubuntu-24.04
+    runs-on: ubuntu-latest
     timeout-minutes: 30
     strategy:
       fail-fast: false
@@ -203,7 +203,7 @@ jobs:
   ssrThroughput:
     name: ${{ matrix.framework.displayName }} · SSR throughput
     if: inputs.ssrThroughput != '[]'
-    runs-on: depot-ubuntu-24.04
+    runs-on: ubuntu-latest
     strategy:
       fail-fast: false
       matrix:
@@ -246,7 +246,7 @@ jobs:
   dependencies:
     name: ${{ matrix.framework.displayName }} · Dependencies
     if: inputs.dependencies != '[]'
-    runs-on: depot-ubuntu-24.04
+    runs-on: ubuntu-latest
     strategy:
       fail-fast: false
       matrix:
@@ -318,7 +318,7 @@ jobs:
   ssrLoad:
     name: ${{ matrix.framework.displayName }} · SSR load
     if: inputs.ssrLoad != '[]'
-    runs-on: depot-ubuntu-24.04-16
+    runs-on: ubuntu-latest
     env:
       RUNNER_OVERRIDE: 'Depot depot-ubuntu-24.04-16 GitHub Actions runner (16 CPUs, 64 GB RAM, 180 GB disk, 8 GB disk accelerator; server CPUs 0-11; Autocannon CPUs 12-15)'
     strategy:
@@ -363,7 +363,7 @@ jobs:
   ssrLoadRouterLinks:
     name: ${{ matrix.framework.displayName }} · SSR load (router links)
     if: inputs.ssrLoadRouterLinks != '[]'
-    runs-on: depot-ubuntu-24.04-16
+    runs-on: ubuntu-latest
     env:
       RUNNER_OVERRIDE: 'Depot depot-ubuntu-24.04-16 GitHub Actions runner (16 CPUs, 64 GB RAM, 180 GB disk, 8 GB disk accelerator; server CPUs 0-11; Autocannon CPUs 12-15)'
     strategy:
@@ -408,7 +408,7 @@ jobs:
   csrLighthouse:
     name: ${{ matrix.framework.displayName }} · CSR Lighthouse
     if: inputs.csrLighthouse != '[]'
-    runs-on: depot-ubuntu-24.04
+    runs-on: ubuntu-latest
     strategy:
       fail-fast: false
       matrix:
@@ -451,7 +451,7 @@ jobs:
   ssrLighthouse:
     name: ${{ matrix.framework.displayName }} · SSR Lighthouse
     if: inputs.ssrLighthouse != '[]'
-    runs-on: depot-ubuntu-24.04
+    runs-on: ubuntu-latest
     strategy:
       fail-fast: false
       matrix:
@@ -494,7 +494,7 @@ jobs:
   ssrInitialLoad:
     name: ${{ matrix.framework.displayName }} · SSR initial load
     if: inputs.ssrInitialLoad != '[]'
-    runs-on: depot-ubuntu-24.04
+    runs-on: ubuntu-latest
     strategy:
       fail-fast: false
       matrix:
@@ -539,7 +539,7 @@ jobs:
   ssrInitialLoadImages:
     name: ${{ matrix.framework.displayName }} · SSR initial load images
     if: inputs.ssrInitialLoadImages != '[]'
-    runs-on: depot-ubuntu-24.04
+    runs-on: ubuntu-latest
     strategy:
       fail-fast: false
       matrix:
@@ -584,7 +584,7 @@ jobs:
   ssrInitialLoadFrameworkImages:
     name: ${{ matrix.framework.displayName }} · SSR initial load framework images
     if: inputs.ssrInitialLoadFrameworkImages != '[]'
-    runs-on: depot-ubuntu-24.04
+    runs-on: ubuntu-latest
     strategy:
       fail-fast: false
       matrix:

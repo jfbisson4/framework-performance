@@ -64,7 +64,7 @@ permissions:
 jobs:
   setup:
     name: Prepare benchmarks
-    runs-on: depot-ubuntu-24.04
+    runs-on: ubuntu-latest
     outputs:
       install: ${{ steps.set-matrix.outputs.install }}
       build: ${{ steps.set-matrix.outputs.build }}
@@ -153,7 +153,7 @@ jobs:
     name: Validate results
     needs: [setup, measure]
     if: ${{ !cancelled() }}
-    runs-on: depot-ubuntu-24.04
+    runs-on: ubuntu-latest
     steps:
       - name: Check measurement jobs succeeded
         env:
@@ -188,7 +188,7 @@ jobs:
     name: Create stats update PR
     needs: [setup, validate]
     if: github.ref == 'refs/heads/main' && (github.event_name == 'push' || github.event_name == 'workflow_dispatch')
-    runs-on: depot-ubuntu-24.04
+    runs-on: ubuntu-latest
     permissions:
       contents: write
       pull-requests: write
